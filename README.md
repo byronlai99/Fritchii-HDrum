@@ -6,6 +6,70 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 -->
 
+<details>
+<summary><h2>展开 Fritchii-HDrum 中文说明</h2></summary>
+
+**Fritchii-HDrum** 是一个独立的 Windows x64 版本，基于 [Fritchii](https://github.com/Frizti/Fritchii)，并整合了 [RenHDrum](https://github.com/trzz1214/RenHDrum)，以增强控制器的震动与触觉反馈功能。
+
+## 下载
+
+请前往 [Fritchii-HDrum Releases 发布页面](https://github.com/byronlai99/Fritchii-HDrum/releases) 下载最新的 Windows x64 版本。
+
+1. 下载并解压完整的 ZIP 压缩包。
+2. 将压缩包内附带的 DLL 文件与模拟器放在同一个文件夹中。
+3. 运行 `lichii.exe`。
+
+Windows 发布工作流程会启用 RenHDrum，并将其运行时文件与应用程序一并打包。如果无法加载 RenHDrum，或某种控制器专用的触觉反馈路径不可用，模拟器可以回退到标准震动模式。
+
+本项目不包含游戏、密钥或固件。请仅使用通过合法途径取得的游戏和系统文件。
+
+## HD Rumble 设置
+
+打开 HD Rumble 设置的路径：
+
+**配置（Ctrl + ,）→ 控制器 → 配置（震动选项下方）→ HD Rumble**
+
+HD Rumble 页面提供针对不同控制器的选项。实际显示的控制项取决于已连接的控制器型号及其连接方式。
+
+## 控制器震动与触觉反馈支持
+
+Fritchii-HDrum 将模拟器内置的控制器驱动与 RenHDrum 相结合，以提供增强的震动效果。
+
+| 控制器 | 震动 / 触觉反馈支持 | 备注 |
+|---|---|---|
+| Sony DualSense | 进阶触觉反馈 | USB 通过多声道音频驱动触觉执行器；在 RenHDrum 运行时支持的情况下，蓝牙使用 HID 触觉反馈。 |
+| Sony DualSense Edge | 进阶触觉反馈 | 已实现 USB 与蓝牙触觉反馈路径，实际可用性取决于运行时和设备支持情况。 |
+| Xbox One 控制器 | 增强震动 | 由 RenHDrum 处理；只有当控制器和连接方式提供扳机马达时，才可使用扳机震动。 |
+| Xbox Series X\|S 控制器 | 增强震动 | 由 RenHDrum 处理；只有当控制器和连接方式提供扳机马达时，才可使用扳机震动。 |
+| Xbox 360 兼容控制器 | 增强震动 | 当 SDL 将控制器识别为 Xbox 360 类型手柄时即可支持。 |
+| 兼容的第三方 XInput 控制器 | 增强震动 | 包括 GameSir、8BitDo 和 PowerA 等品牌的受支持 Xbox 风格设备。实际功能因型号和连接方式而异。 |
+
+### 控制器注意事项
+
+- **DualSense 蓝牙连接：** 进阶触觉反馈需要兼容的 RenHDrum 运行时，具备蓝牙 HID 报告功能以及可用的 HID 设备路径。如果这些条件不满足，模拟器会回退到标准震动。
+- **Xbox 扳机震动：** 只有当控制器和连接模式向 SDL 提供扳机马达时，该功能才能使用。许多无线接收器只会提供手柄主体的震动马达。
+
+控制器的实际表现取决于游戏本身、控制器固件、操作系统、SDL 的设备识别结果，以及控制器使用 USB 还是蓝牙连接。并非所有游戏都会使用 HD Rumble 或进阶触觉反馈功能。
+
+## 存档与配置
+
+Fritchii-HDrum 使用独立于 Lichii 及其他模拟器分支的存档数据与配置文件路径。其他版本中的现有存档和设置会保持独立，不会自动共享。
+
+在测试实验性版本之前，请先备份重要存档。未经兼容性确认，请勿在不同模拟器分支之间直接复制配置文件。
+
+## 项目与致谢
+
+- **Fritchii：** 本项目基于 [Frizti/Fritchii](https://github.com/Frizti/Fritchii) 开发，并承蒙其贡献者的工作成果。
+- **RenHDrum：** 由 [Three-Dola](https://github.com/trzz1214/RenHDrum) 开发的控制器增强震动与触觉反馈组件。
+- **上游项目基础：** 本项目继承了开发历程中相关模拟器项目的代码与贡献，并保留原有版权声明及第三方许可证。
+
+Fritchii-HDrum 属于实验性软件，兼容性、性能和控制器表现可能因环境而异。提交问题报告时，请提供准确的版本编号、控制器型号、连接方式、相关设置，以及出现问题时的运行日志。分享日志之前，请先检查其中是否包含个人信息。
+
+有关适用的许可证条款，请参阅 [LICENSE.txt](LICENSE.txt) 及源代码文件。
+
+</details>
+
+
 # Fritchii-HDrum
 
 **Fritchii-HDrum** is an independent Windows x64 build of [Fritchii](https://github.com/Frizti/Fritchii) with [RenHDrum](https://github.com/trzz1214/RenHDrum) integration for enhanced controller rumble and haptics.
@@ -67,66 +131,3 @@ Keep backups of important save data before testing experimental builds. Do not c
 Fritchii-HDrum is experimental software. Compatibility, performance and controller behavior may vary. When reporting an issue, include the exact build, controller model, connection type, relevant settings and a log from the affected session. Check logs for personal information before sharing them.
 
 See [LICENSE.txt](LICENSE.txt) and the source files for applicable license terms.
-
----
-
-# Fritchii-HDrum 中文说明
-
-**Fritchii-HDrum** 是一个独立的 Windows x64 版本，基于 [Fritchii](https://github.com/Frizti/Fritchii)，并整合了 [RenHDrum](https://github.com/trzz1214/RenHDrum)，以增强控制器的震动与触觉反馈功能。
-
-
-## 下载
-
-请前往 [Fritchii-HDrum Releases 发布页面](https://github.com/byronlai99/Fritchii-HDrum/releases) 下载最新的 Windows x64 版本。
-
-1. 下载并解压完整的 ZIP 压缩包。
-2. 将压缩包内附带的 DLL 文件与模拟器放在同一个文件夹中。
-3. 运行 `lichii.exe`。
-
-Windows 发布工作流程会启用 RenHDrum，并将其运行时文件与应用程序一并打包。如果无法加载 RenHDrum，或某种控制器专用的触觉反馈路径不可用，模拟器可以回退到标准震动模式。
-
-本项目不包含游戏、密钥或固件。请仅使用通过合法途径取得的游戏和系统文件。
-
-## HD Rumble 设置
-
-打开 HD Rumble 设置的路径：
-
-**配置（Ctrl + ,）→ 控制器 → 配置（震动选项下方）→ HD Rumble**
-
-HD Rumble 页面提供针对不同控制器的选项。实际显示的控制项取决于已连接的控制器型号及其连接方式。
-
-## 控制器震动与触觉反馈支持
-
-Fritchii-HDrum 将模拟器内置的控制器驱动与 RenHDrum 相结合，以提供增强的震动效果。
-
-| 控制器 | 震动 / 触觉反馈支持 | 备注 |
-|---|---|---|
-| Sony DualSense | 进阶触觉反馈 | USB 通过多声道音频驱动触觉执行器；在 RenHDrum 运行时支持的情况下，蓝牙使用 HID 触觉反馈。 |
-| Sony DualSense Edge | 进阶触觉反馈 | 已实现 USB 与蓝牙触觉反馈路径，实际可用性取决于运行时和设备支持情况。 |
-| Xbox One 控制器 | 增强震动 | 由 RenHDrum 处理；只有当控制器和连接方式提供扳机马达时，才可使用扳机震动。 |
-| Xbox Series X\|S 控制器 | 增强震动 | 由 RenHDrum 处理；只有当控制器和连接方式提供扳机马达时，才可使用扳机震动。 |
-| Xbox 360 兼容控制器 | 增强震动 | 当 SDL 将控制器识别为 Xbox 360 类型手柄时即可支持。 |
-| 兼容的第三方 XInput 控制器 | 增强震动 | 包括 GameSir、8BitDo 和 PowerA 等品牌的受支持 Xbox 风格设备。实际功能因型号和连接方式而异。 |
-
-### 控制器注意事项
-
-- **DualSense 蓝牙连接：** 进阶触觉反馈需要兼容的 RenHDrum 运行时，具备蓝牙 HID 报告功能以及可用的 HID 设备路径。如果这些条件不满足，模拟器会回退到标准震动。
-- **Xbox 扳机震动：** 只有当控制器和连接模式向 SDL 提供扳机马达时，该功能才能使用。许多无线接收器只会提供手柄主体的震动马达。
-
-控制器的实际表现取决于游戏本身、控制器固件、操作系统、SDL 的设备识别结果，以及控制器使用 USB 还是蓝牙连接。并非所有游戏都会使用 HD Rumble 或进阶触觉反馈功能。
-
-## 存档与配置
-
-Fritchii-HDrum 使用独立于 Lichii 及其他模拟器分支的存档数据与配置文件路径。其他版本中的现有存档和设置会保持独立，不会自动共享。
-
-在测试实验性版本之前，请先备份重要存档。未经兼容性确认，请勿在不同模拟器分支之间直接复制配置文件。
-
-## 项目与致谢
-
-- **Fritchii：** 本项目基于 [Frizti/Fritchii](https://github.com/Frizti/Fritchii) 开发，并承蒙其贡献者的工作成果。
-- **RenHDrum：** 由 [Three-Dola](https://github.com/trzz1214/RenHDrum) 开发的控制器增强震动与触觉反馈组件。
-- **上游项目基础：** 本项目继承了开发历程中相关模拟器项目的代码与贡献，并保留原有版权声明及第三方许可证。
-
-Fritchii-HDrum 属于实验性软件，兼容性、性能和控制器表现可能因环境而异。提交问题报告时，请提供准确的版本编号、控制器型号、连接方式、相关设置，以及出现问题时的运行日志。分享日志之前，请先检查其中是否包含个人信息。
-
-有关适用的许可证条款，请参阅 [LICENSE.txt](LICENSE.txt) 及源代码文件。
